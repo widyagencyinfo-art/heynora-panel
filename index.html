@@ -303,6 +303,19 @@ td.c-am.lead{background:#272a37}
 @media (max-width:1000px){.pr-obj,.pr-cupos{grid-template-columns:1fr}}
 @media (max-width:560px){.pr-b{grid-template-columns:88px minmax(0,1fr) 70px;gap:8px}.pr-cupos .pr-b{grid-template-columns:96px minmax(0,1fr) 84px}.pr-tarjetas{grid-template-columns:1fr}
   .pr-emb .emb{grid-template-columns:84px minmax(0,1fr) 108px}.pr-st{gap:6px}.pr-o{padding:14px}.pr-c{padding:16px 14px}}
+
+.pr-mc{font:600 14px Instrument,sans-serif;margin:16px 0 4px;color:var(--texto)}
+.pr-fh,.pr-f{display:grid;grid-template-columns:minmax(0,1fr) 62px 62px 76px 62px 70px;gap:8px;align-items:center;font-size:13px;padding:7px 10px;border-radius:10px}
+.pr-fh{font-size:11px;color:var(--tenue);padding-top:2px;padding-bottom:2px}
+.pr-fh .c,.pr-f .c{text-align:right;font-variant-numeric:tabular-nums}
+.pr-f:nth-of-type(odd){background:rgba(255,255,255,.03)}
+.pr-f .pn{min-width:0;overflow-wrap:anywhere} .pr-f .pn small{display:block;font-size:11px;color:var(--tenue)}
+.pr-f.gana{background:rgba(61,220,151,.13);box-shadow:inset 0 0 0 1px rgba(61,220,151,.4)} .pr-f.gana .c.b{color:var(--verde);font-weight:700}
+.pr-f.poco{opacity:.7}
+.pr-gana,.pr-poco{font-style:normal;font-size:10.5px;border-radius:99px;padding:1px 8px;margin-left:4px;white-space:nowrap}
+.pr-gana{color:var(--verde);border:1px solid rgba(61,220,151,.5)} .pr-poco{color:var(--tenue);border:1px solid var(--borde)}
+@media (max-width:560px){.pr-fh{display:none}.pr-f{grid-template-columns:repeat(5,minmax(0,1fr));row-gap:6px}.pr-f .pn{grid-column:1/-1}
+  .pr-f .c{text-align:left;font-size:12.5px}.pr-f .c::before{content:attr(data-n);display:block;font-size:10px;color:var(--tenue)}}
 </style>
 </head>
 <body>
@@ -1233,23 +1246,25 @@ function barraObj(etq, v, meta, txt) {
   const n = nivelPr(v, meta), w = v === null ? 0 : Math.min(100, 100 * v / meta);
   return `<div class="pr-b"><span class="pr-bl">${esc(etq)}</span><div class="pr-bm"><i class="${n}" style="width:${w.toFixed(1)}%"></i></div><span class="pr-bc ${n}">${txt}</span></div>`;
 }
-const tasaCanal = (c, w) => { const x = c.v[w]; if (!c.resp_dato || x.resp === null) return null; const base = c.base === "acepta" ? x.acep : x.env; return base ? {p: 100 * x.resp / base, a: x.resp, b: base} : null; };
+// Métrica principal = respuestas BUENAS (interés, pregunta, pide info o vídeo, quiere llamada, propone hora). «todas» = cualquier respuesta real, en pequeño.
+const tasaCanal = (c, w, k = "buenas") => { const x = c.v[w]; if (!c.resp_dato || x[k] === null || x[k] === undefined) return null; const base = c.base === "acepta" ? x.acep : x.env; return base ? {p: 100 * x[k] / base, a: x[k], b: base} : null; };
 function prospeccion() {
   const cont = $("#pros");
   if (!CANALES || !CANALES.canales) { cont.innerHTML = `<div class="vidrio caja"><div class="pr-vacio">Aún no hay datos de prospección. El Mac mini los sube solo (cada hora de 9 a 21 y a las 00:00).</div></div>`; return; }
   const M = CANALES.metas || {}, cs = CANALES.canales, li = CANALES.linkedin || {};
   const wa = cs.filter((c) => c.tipo === "whatsapp");
   const suma = (lista, w, k) => lista.reduce((a, c) => a + (c.v[w][k] || 0), 0);
-  const g7 = razon(suma(wa, "d7", "resp"), suma(wa, "d7", "env")), g30 = razon(suma(wa, "d30", "resp"), suma(wa, "d30", "env"));
+  const g7 = razon(suma(wa, "d7", "buenas"), suma(wa, "d7", "env")), g30 = razon(suma(wa, "d30", "buenas"), suma(wa, "d30", "env"));
+  const a7 = razon(suma(wa, "d7", "resp"), suma(wa, "d7", "env")), a30 = razon(suma(wa, "d30", "resp"), suma(wa, "d30", "env"));
   const metaR = M.respuesta_pct || 60;
   const reunS = suma(cs, "semana", "llam"), reunM = suma(cs, "mes", "llam"), cieM = suma(cs, "mes", "cie"), cieS = suma(cs, "semana", "cie");
   const lt = li.total || {}, l30 = li.d30 || {};
-  const acP = razon(l30.aceptan, l30.invitados), coP = razon(l30.contestan, l30.aceptan), llP = razon(lt.llamada, lt.contestan);
+  const acP = razon(l30.aceptan, l30.invitados), coP = razon(l30.buenas, l30.aceptan), llP = razon(lt.llamada, lt.buenas);
   const chips = cs.filter((c) => c.tipo !== "correo" || c.empezado).map((c) => {
-    const t7 = tasaCanal(c, "d7"), t30 = tasaCanal(c, "d30");
+    const t7 = tasaCanal(c, "d7"), t30 = tasaCanal(c, "d30"), tt30 = tasaCanal(c, "d30", "resp");
     if (!c.empezado) return "";
     if (!c.resp_dato) return `<span class="pr-chip">${esc(c.nombre)} <b>sin registro</b></span>`;
-    return `<span class="pr-chip ${nivelPr(t30 ? t30.p : null, metaR)}">${esc(c.nombre)} <b>${fpc(t30 ? t30.p : null)}</b> · 7 d ${fpc(t7 ? t7.p : null)}</span>`;
+    return `<span class="pr-chip ${nivelPr(t30 ? t30.p : null, metaR)}">${esc(c.nombre)} <b>${fpc(t30 ? t30.p : null)}</b> · 7 d ${fpc(t7 ? t7.p : null)} · todas ${fpc(tt30 ? tt30.p : null)}</span>`;
   }).join("");
   const filaCupo = (c) => {
     const hoy = c.v.hoy.env, n = c.empezado ? nivelPr(100 * hoy / c.cupo, 100) : "";
@@ -1262,8 +1277,9 @@ function prospeccion() {
     <div class="pr-cab"><h2>🎯 Objetivos <small>verde: se cumple · ámbar: más de la mitad · rojo: menos</small></h2></div>
     <div class="pr-sub">Actualizado ${esc(fecha(CANALES.actualizado))} · semana del ${esc(fecha(CANALES.semana_ini))} (lunes a domingo) · mes de ${esc(new Date(CANALES.mes_ini).toLocaleDateString("es-ES", {month: "long"}))}.</div>
     <div class="pr-obj">
-      <div class="pr-o"><h3>Meta de Darío: ${metaR} % de respuestas</h3><div class="q">Respuestas reales sobre los contactos nuevos de WhatsApp (todos los números).</div>
+      <div class="pr-o"><h3>Meta de Darío: ${metaR} % de respuestas buenas</h3><div class="q">Solo cuentan las buenas: interés, pregunta, pide info o el vídeo, quiere llamada o propone hora. Sobre los contactos nuevos de WhatsApp (todos los números).</div>
         ${barraObj("Últimos 7 días", g7, metaR, fpc(g7))}${barraObj("Últimos 30 días", g30, metaR, fpc(g30))}
+        <div class="pr-nota-o">Todas las respuestas (también «no me interesa», «gracias»…): ${fpc(a7)} en 7 días · ${fpc(a30)} en 30 días.</div>
         <div class="pr-chips">${chips}</div></div>
       <div class="pr-o"><h3>Objetivo del curso</h3><div class="q">Agentes IA 2.0 · WhatsApp 101: más de 4 reuniones a la semana y 2-3 cierres al mes.</div>
         ${barraObj("Reuniones · semana", reunS, M.reuniones_semana || 5, reunS + " / " + (M.reuniones_semana || 5))}
@@ -1273,14 +1289,14 @@ function prospeccion() {
         ${barraObj("Aceptan 30 d", acP, M.li_acepta_pct || 35, fpc(acP))}
         ${barraObj("Contestan 30 d", coP, M.li_contesta_de_acepta_pct || 30, fpc(coP))}
         ${barraObj("Llamada total", llP, M.li_llamada_de_contesta_pct || 33.3, fpc(llP))}
-        <div class="pr-nota-o">Aceptan = de las invitaciones, % que aceptan. Contestan = de los que aceptan. Llamada = de los que contestan; en 30 días hay muy pocas, por eso se mira el total.</div></div>
+        <div class="pr-nota-o">Aceptan = de las invitaciones, % que aceptan. Contestan = de los que aceptan, solo respuestas buenas (todas, con «no» incluidos: ${fpc(razon(l30.contestan, l30.aceptan))}). Llamada = de los que contestan bien; en 30 días hay muy pocas, por eso se mira el total.</div></div>
       <div class="pr-o"><h3>Cupos de hoy</h3><div class="q">Contactos nuevos de hoy sobre el cupo diario (seguimientos aparte).</div>
         <div class="pr-cupos"><div>${marcaCupos("Hey Nora")}</div><div>${marcaCupos("Widy")}</div></div></div>
     </div>
   </div>`;
 
   const tarjeta = (c) => {
-    const v = c.v, t7 = tasaCanal(c, "d7"), t30 = tasaCanal(c, "d30"), tT = tasaCanal(c, "total");
+    const v = c.v, t7 = tasaCanal(c, "d7"), t30 = tasaCanal(c, "d30"), tT = tasaCanal(c, "total"), a30 = tasaCanal(c, "d30", "resp");
     const ini = !c.empezado;
     const max = Math.max(c.cupo, ...Object.values(c.dias).map((d) => d.env));
     const dias = Object.entries(c.dias), ult = dias.length - 1;
@@ -1292,8 +1308,8 @@ function prospeccion() {
       `<div class="pr-hoy"><span class="g">${v.hoy.env}</span><span class="p">de ${c.cupo} hoy · semana ${v.semana.env}</span></div>
        <div class="pr-bm"><i class="${nivelPr(100 * v.hoy.env / c.cupo, 100)}" style="width:${Math.min(100, 100 * v.hoy.env / c.cupo).toFixed(1)}%"></i></div>
        <div class="pr-spark" aria-label="Contactos nuevos de los últimos 14 días">${spark}</div>
-       <div class="pr-st">${tasa("Resp. 7 d", t7, baseTxt)}${tasa("Resp. 30 d", t30, baseTxt)}${tasa("Total", tT, baseTxt)}
-       ${cifra("Con interés", v.d30.int, c.resp_dato && v.d30.int !== null ? "30 d · total " + num(v.total.int) : "sin dato")}${cifra("Llamadas", v.d30.llam, "30 d · total " + num(v.total.llam))}${cifra("Cierres", v.d30.cie, "30 d · total " + num(v.total.cie))}</div>
+       <div class="pr-st">${tasa("Buenas 7 d", t7, baseTxt)}${tasa("Buenas 30 d", t30, baseTxt)}${tasa("Buenas total", tT, baseTxt)}
+       <div class="pr-t"><div class="n">Todas · 30 d</div><div class="v">${a30 ? fpc(a30.p) : "–"}</div><div class="s">${a30 ? a30.a + " de " + a30.b + baseTxt : (c.resp_dato ? "sin contactos" : "sin registro")}</div></div>${cifra("Llamadas", v.d30.llam, "30 d · total " + num(v.total.llam))}${cifra("Cierres", v.d30.cie, "30 d · total " + num(v.total.cie))}</div>
        ${c.nota ? `<div class="pr-meta">${esc(c.nota)}</div>` : ""}`;
     return `<article class="vidrio pr-c ${ini ? "vacia" : ""}"><div class="pr-ch"><h3>${esc(c.nombre)}</h3><span class="pr-est ${ini ? "" : "on"}">${ini ? "sin empezar" : "en marcha"}</span></div>${cuerpo}</article>`;
   };
@@ -1302,15 +1318,25 @@ function prospeccion() {
   const F = li[LI_PER] || lt, fp = (a, b) => fpc(razon(a, b));
   const pasos = [["Invitados", F.invitados, F.invitados, "100 %", ""],
     ["Aceptan", F.aceptan, F.invitados, fp(F.aceptan, F.invitados), nivelPr(razon(F.aceptan, F.invitados), M.li_acepta_pct || 35)],
-    ["Contestan", F.contestan, F.invitados, fp(F.contestan, F.aceptan) + " de aceptan", nivelPr(razon(F.contestan, F.aceptan), M.li_contesta_de_acepta_pct || 30)],
-    ["Llamada", F.llamada, F.invitados, fp(F.llamada, F.contestan) + " de contestan", nivelPr(razon(F.llamada, F.contestan), M.li_llamada_de_contesta_pct || 33.3)]];
+    ["Contestan bien", F.buenas, F.invitados, fp(F.buenas, F.aceptan) + " de aceptan", nivelPr(razon(F.buenas, F.aceptan), M.li_contesta_de_acepta_pct || 30)],
+    ["Llamada", F.llamada, F.invitados, F.llamada > F.buenas ? "agendadas en el periodo" : fp(F.llamada, F.buenas) + " de buenas", F.llamada > F.buenas ? "" : nivelPr(razon(F.llamada, F.buenas), M.li_llamada_de_contesta_pct || 33.3)]];
   const embudo = `<div class="vidrio caja pr-emb" style="margin-top:22px"><div class="m-cab"><h2>LinkedIn · embudo <small>invitados → aceptan → contestan → llamada</small></h2><div class="m-per">` +
     [["d30", "30 días"], ["total", "Total"]].map(([k, e]) => `<button data-p="${k}" class="${LI_PER === k ? "activo" : ""}">${e}</button>`).join("") + `</div></div>` +
     pasos.map(([n, v, tot, txt, nv], i) => `<div class="emb"><span>${n}</span><div class="bm"><i style="width:${tot ? Math.max(v ? 2 : 0, Math.round(100 * (v || 0) / tot)) : 0}%"></i></div><span class="c ${nv}">${num(v)} · ${txt}</span></div>`).join("") +
-    `<div class="pr-nota-o">Objetivos: aceptan al menos el ${M.li_acepta_pct || 35} %, de cada 10 que aceptan contestan 3 (${M.li_contesta_de_acepta_pct || 30} %) y de cada 3 que contestan, 1 llamada. En «30 días» cuentan las invitaciones enviadas en esos días y lo que han hecho desde entonces; las llamadas, las agendadas en esos días.` +
+    `<div class="pr-nota-o">Contestan bien = respuestas buenas; contestan de cualquier tipo: ${num(F.contestan)} (${fp(F.contestan, F.aceptan)} de aceptan). Objetivos: aceptan al menos el ${M.li_acepta_pct || 35} %, de cada 10 que aceptan contestan 3 (${M.li_contesta_de_acepta_pct || 30} %) y de cada 3 que contestan, 1 llamada. En «30 días» cuentan las invitaciones enviadas en esos días y lo que han hecho desde entonces; las llamadas, las agendadas en esos días.` +
     (li.sin_fecha ? ` ${li.sin_fecha} invitaciones sin fecha solo entran en el total.` : "") + `</div></div>`;
 
-  cont.innerHTML = objetivos + `<h2 style="margin-top:26px">Por canal</h2>` + porMarca("Hey Nora") + porMarca("Widy") + embudo +
+  const minG = M.min_envios_ganadora || 30, nombres = Object.fromEntries(cs.map((c) => [c.id, c.nombre]));
+  const mensajes = `<div class="vidrio caja pr-msg" style="margin-top:22px"><div class="pr-cab"><h2>✉️ Qué mensaje funciona <small>por canal y plantilla · cuentan solo las respuestas buenas</small></h2></div>` +
+    `<div class="pr-sub">En verde, la que gana con al menos ${minG} envíos (hace falta comparar dos o más). Si la ganadora tiene menos de 5 respuestas buenas, el dato es flojo.</div>` +
+    ((CANALES.plantillas || []).filter((p) => p.grupos && p.grupos.length).map((p) => {
+      const filas = p.grupos.map((g) => { const pc = g.env ? 100 * g.buenas / g.env : null, poco = g.env < minG;
+        return `<div class="pr-f ${g.ganadora ? "gana" : ""}${poco ? " poco" : ""}"><span class="pn">${esc(g.plantilla)}${g.ganadora ? ` <i class="pr-gana">gana${g.fiable === false ? " · dato flojo" : ""}</i>` : ""}${poco ? ` <i class="pr-poco">menos de ${minG}</i>` : ""}<small>${esc(fecha(g.desde))}${g.hasta && g.hasta !== g.desde ? " – " + esc(fecha(g.hasta)) : ""}</small></span>` +
+          `<span class="c" data-n="Envíos">${num(g.env)}</span><span class="c" data-n="Buenas">${num(g.buenas)}</span><span class="c b" data-n="% buenas">${fpc(pc)}</span><span class="c" data-n="Todas">${num(g.resp)}</span><span class="c" data-n="Llamadas">${num(g.llam)}</span></div>`; }).join("");
+      return `<h3 class="pr-mc">${esc(nombres[p.canal] || p.canal)}</h3><div class="pr-fh"><span>Plantilla</span><span class="c">Envíos</span><span class="c">Buenas</span><span class="c">% buenas</span><span class="c">Todas</span><span class="c">Llamadas</span></div>${filas}`;
+    }).join("") || `<div class="pr-vacio">Aún no hay envíos con plantilla.</div>`) +
+    `<div class="pr-nota-o">La prueba A/B del 642 (heynora-concesionarios frente a heynora-concesionarios-video) saldrá aquí en cuanto el cartero empiece a alternarlas. En LinkedIn, la versión es el tipo de primer mensaje. El cartero no apunta qué plantilla usa cada envío: se deduce del cambio en su configuración, el sector y el tracker del 642.</div></div>`;
+  cont.innerHTML = objetivos + `<h2 style="margin-top:26px">Por canal</h2>` + porMarca("Hey Nora") + porMarca("Widy") + mensajes + embudo +
     `<p class="pr-pie"><b>Cómo se cuenta.</b> ${esc(CANALES.nota || "")}</p>`;
   cont.querySelectorAll(".m-per button").forEach((b) => b.onclick = () => { LI_PER = b.dataset.p; prospeccion(); });
 }
