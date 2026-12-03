@@ -253,6 +253,56 @@ td.c-am.lead{background:#272a37}
 }
 @media (max-width:560px){.envoltura{padding:16px 16px 48px}.kpi .v{font-size:32px}.etiqueta{display:none}
   .clientes{grid-template-columns:1fr}.dos{grid-template-columns:1fr}header.barra{top:8px}.hoja-barra input{width:100%}}
+
+/* ---- Prospección (objetivos y prospección por canal) */
+.pr-cab{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.pr-cab h2{margin:0}
+.pr-sub{font-size:12.5px;color:var(--tenue);line-height:1.45;margin-bottom:16px}
+.pr-obj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pr-o{padding:16px 18px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09)}
+.pr-o h3{font:600 14.5px Instrument,sans-serif;margin-bottom:2px}
+.pr-o .q{font-size:12px;color:var(--tenue);line-height:1.4;margin-bottom:10px}
+.pr-b{display:grid;grid-template-columns:118px minmax(0,1fr) 92px;gap:10px;align-items:center;margin:7px 0;font-size:13px}
+.pr-bl{color:var(--suave)}
+.pr-bm{height:12px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden}
+.pr-bm i{display:block;height:100%;border-radius:8px;background:var(--gris);min-width:2px}
+.pr-bm i.ok{background:var(--verde)} .pr-bm i.medio{background:var(--ambar)} .pr-bm i.mal{background:var(--rojo)}
+.pr-bc{text-align:right;font-variant-numeric:tabular-nums;color:var(--suave)}
+.ok.pr-bc,.pr-v.ok{color:var(--verde)} .medio.pr-bc,.pr-v.medio{color:var(--ambar)} .mal.pr-bc,.pr-v.mal{color:var(--rojo)}
+.pr-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pr-chip{font-size:11.5px;border:1px solid var(--borde);border-radius:99px;padding:3px 9px;color:var(--suave);white-space:nowrap}
+.pr-chip b{font-weight:700}
+.pr-chip.ok b{color:var(--verde)} .pr-chip.medio b{color:var(--ambar)} .pr-chip.mal b{color:var(--rojo)}
+.pr-nota-o{font-size:11.5px;color:var(--tenue);margin-top:8px;line-height:1.4}
+.pr-cupos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 28px}
+.pr-cupos h4,.pr-marca{font:700 12px Instrument,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--suave);margin:10px 0 2px}
+.pr-cupos .pr-b{grid-template-columns:132px minmax(0,1fr) 84px}
+.pr-marca{font:700 17px Bricolage,sans-serif;letter-spacing:-.01em;text-transform:none;color:var(--texto);margin:22px 0 12px;display:flex;align-items:center;gap:10px}
+.pr-marca small{font:400 12px Instrument,sans-serif;color:var(--tenue)}
+.pr-tarjetas{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;align-items:start}
+.pr-c{padding:18px 18px 16px;display:flex;flex-direction:column;gap:12px}
+.pr-c.vacia{opacity:.78}
+.pr-ch{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.pr-ch h3{font:600 15px Instrument,sans-serif}
+.pr-est{font-size:11px;border-radius:99px;padding:2px 9px;border:1px solid var(--borde);color:var(--tenue)}
+.pr-est.on{color:var(--verde);border-color:rgba(61,220,151,.4)}
+.pr-hoy{display:flex;align-items:baseline;gap:8px}
+.pr-hoy .g{font:700 30px Instrument,sans-serif;font-variant-numeric:tabular-nums;line-height:1}
+.pr-hoy .p{font-size:12.5px;color:var(--suave)}
+.pr-spark{display:flex;align-items:flex-end;gap:3px;height:28px}
+.pr-spark i{flex:1;min-height:2px;border-radius:3px;background:rgba(255,255,255,.2)}
+.pr-spark i.hoy{background:var(--naranja)}
+.pr-st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pr-t{padding:9px 10px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.07);min-width:0}
+.pr-t .n{font-size:11px;color:var(--suave)} .pr-t .v{font:700 19px Instrument,sans-serif;margin:2px 0 1px;font-variant-numeric:tabular-nums} .pr-t .s{font-size:10.5px;color:var(--tenue);line-height:1.3}
+.pr-vacio{font-size:13px;color:var(--tenue);line-height:1.5}
+.pr-emb .emb{grid-template-columns:128px minmax(0,1fr) 150px}
+.pr-emb .emb .c.ok{color:var(--verde)} .pr-emb .emb .c.medio{color:var(--ambar)} .pr-emb .emb .c.mal{color:var(--rojo)}
+.pr-meta{font-size:11px;color:var(--tenue);display:block}
+.pr-pie{font-size:12px;color:var(--tenue);line-height:1.55;margin-top:20px}
+@media (max-width:1000px){.pr-obj,.pr-cupos{grid-template-columns:1fr}}
+@media (max-width:560px){.pr-b{grid-template-columns:88px minmax(0,1fr) 70px;gap:8px}.pr-cupos .pr-b{grid-template-columns:96px minmax(0,1fr) 84px}.pr-tarjetas{grid-template-columns:1fr}
+  .pr-emb .emb{grid-template-columns:84px minmax(0,1fr) 108px}.pr-st{gap:6px}.pr-o{padding:14px}.pr-c{padding:16px 14px}}
 </style>
 </head>
 <body>
@@ -269,9 +319,10 @@ td.c-am.lead{background:#272a37}
       <a href="#clientes" data-v="clientes"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.6.8 2.6 2.5 3 5.2"/></svg><span>Clientes</span></a>
       <a href="#looms" data-v="looms"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10.5l5-3v9l-5-3z"/></svg><span>Looms</span></a>
       <a href="#llamadas" data-v="llamadas"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a1 1 0 0 1-1 1A17 17 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg><span>Llamadas</span></a>
+      <a href="#prospeccion" data-v="prospeccion"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2"/></svg><span>Prospección</span></a>
       <a href="#funciona" data-v="funciona"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Qué funciona</span></a>
     </nav>
-    <p class="menu-pie">Lo rellena el Mac mini cada noche a las 00:00.</p>
+    <p class="menu-pie">Lo rellena el Mac mini cada noche a las 00:00 (Prospección, también cada hora de 9 a 21).</p>
   </aside>
 
   <main class="envoltura">
@@ -365,6 +416,11 @@ td.c-am.lead{background:#272a37}
     </section>
 
     <!-- QUÉ FUNCIONA -->
+    <!-- PROSPECCIÓN -->
+    <section class="vista" data-vista="prospeccion" hidden>
+      <div id="pros"><div class="vidrio caja"><div class="pr-vacio">Cargando…</div></div></div>
+    </section>
+
     <section class="vista" data-vista="funciona" hidden>
       <div class="tres">
         <div class="vidrio caja"><h2>Qué mensaje funciona</h2><div id="plantillas"></div></div>
@@ -565,7 +621,7 @@ async function cargar() {
   if (!session) { $("#login").hidden = false; $("#correo").focus(); return; }
   $("#act").textContent = "Cargando…";
   try {
-    const [tracker, cli, leads, reus, hojaJ, loomsJ] = await Promise.all([
+    const [tracker, cli, leads, reus, hojaJ, loomsJ, canalesJ] = await Promise.all([
       leerJson("tracker.json", {filas: []}),
       leerJson("clientes.json", {clientes: []}),
       sb.from("leads").select("id,company_name,contact_name,contact_phone,stage,next_followup_at,notas,updated_at,created_at")
@@ -575,6 +631,7 @@ async function cargar() {
         .eq("organization_id", ORG).gte("fecha", hace(70)).order("fecha").order("hora_inicio").limit(300),
       leerJson("hoja.json", {}, true),
       leerJson("looms.json", {items: []}, true),
+      leerJson("canales.json", null, true),
     ]);
     if (leads.error) throw leads.error;
     const filas = tracker.filas || [], ls = leads.data || [], ids = new Set(ls.map((l) => l.id));
@@ -617,6 +674,7 @@ async function cargar() {
     };
     CLIENTES = cli.clientes || [];
     LOOMS = {items: (loomsJ && loomsJ.items) || []};
+    CANALES = canalesJ;
     HOJA = {ajustes: hojaJ.ajustes || {}, nuevos: hojaJ.nuevos || [], borrados: hojaJ.borrados || []};
     pintar();
   } catch (e) { $("#act").textContent = "Error: " + (e.message || e); }
@@ -668,6 +726,7 @@ function pintar() {
   $("#calientes").innerHTML = (DATOS.calientes || []).map((l) => `<div class="item"><b>${esc(l.empresa)}</b> <span class="etiqueta">${esc(tel(l.tel))}</span><p>${esc(l.ultima)}</p></div>`).join("") || `<div class="vacio">Nadie esperando respuesta.</div>`;
   leadsCalientes();
   looms();
+  prospeccion();
   CAL_EVS = eventosCal();
   const prox = CAL_EVS.filter((e) => e.fecha >= ymd(new Date()));
   $("#llamadas-inicio").innerHTML = prox.slice(0, 4).map((e) => `<div class="item"><b>${esc(e.titulo)}</b><p>${esc(diaLargo(e.fecha))}${e.hora ? " · " + e.hora : ""}${e.prov ? " · sin confirmar" : ""}</p></div>`).join("") || `<div class="vacio">Sin llamadas agendadas.</div>`;
@@ -1164,8 +1223,100 @@ function calendario() {
   document.querySelectorAll("#llamadas [data-i]").forEach((b) => b.onclick = () => { $("#cal-det").innerHTML = detalleEv(CAL_EVS[+b.dataset.i]); $("#cal-det").scrollIntoView({block: "nearest", behavior: "smooth"}); });
 }
 
+// ---- Prospección: objetivos y prospección por canal. Los números salen de canales.json, que sube el Mac mini
+// (~/captacion/metricas_canales.py: cada hora de 9 a 21 y a las 00:00). Aquí solo se pintan, no se calcula nada de los envíos.
+let CANALES = null, LI_PER = "d30";
+const fpc = (p) => p === null || p === undefined || isNaN(p) ? "–" : (Math.round(p * 10) / 10).toString().replace(".", ",") + " %";
+const razon = (a, b) => b ? 100 * a / b : null;
+const nivelPr = (v, meta) => v === null || v === undefined ? "" : v >= meta ? "ok" : v > meta * 0.5 ? "medio" : "mal";   // verde: cumple · ámbar: más de la mitad · rojo: menos
+function barraObj(etq, v, meta, txt) {
+  const n = nivelPr(v, meta), w = v === null ? 0 : Math.min(100, 100 * v / meta);
+  return `<div class="pr-b"><span class="pr-bl">${esc(etq)}</span><div class="pr-bm"><i class="${n}" style="width:${w.toFixed(1)}%"></i></div><span class="pr-bc ${n}">${txt}</span></div>`;
+}
+const tasaCanal = (c, w) => { const x = c.v[w]; if (!c.resp_dato || x.resp === null) return null; const base = c.base === "acepta" ? x.acep : x.env; return base ? {p: 100 * x.resp / base, a: x.resp, b: base} : null; };
+function prospeccion() {
+  const cont = $("#pros");
+  if (!CANALES || !CANALES.canales) { cont.innerHTML = `<div class="vidrio caja"><div class="pr-vacio">Aún no hay datos de prospección. El Mac mini los sube solo (cada hora de 9 a 21 y a las 00:00).</div></div>`; return; }
+  const M = CANALES.metas || {}, cs = CANALES.canales, li = CANALES.linkedin || {};
+  const wa = cs.filter((c) => c.tipo === "whatsapp");
+  const suma = (lista, w, k) => lista.reduce((a, c) => a + (c.v[w][k] || 0), 0);
+  const g7 = razon(suma(wa, "d7", "resp"), suma(wa, "d7", "env")), g30 = razon(suma(wa, "d30", "resp"), suma(wa, "d30", "env"));
+  const metaR = M.respuesta_pct || 60;
+  const reunS = suma(cs, "semana", "llam"), reunM = suma(cs, "mes", "llam"), cieM = suma(cs, "mes", "cie"), cieS = suma(cs, "semana", "cie");
+  const lt = li.total || {}, l30 = li.d30 || {};
+  const acP = razon(l30.aceptan, l30.invitados), coP = razon(l30.contestan, l30.aceptan), llP = razon(lt.llamada, lt.contestan);
+  const chips = cs.filter((c) => c.tipo !== "correo" || c.empezado).map((c) => {
+    const t7 = tasaCanal(c, "d7"), t30 = tasaCanal(c, "d30");
+    if (!c.empezado) return "";
+    if (!c.resp_dato) return `<span class="pr-chip">${esc(c.nombre)} <b>sin registro</b></span>`;
+    return `<span class="pr-chip ${nivelPr(t30 ? t30.p : null, metaR)}">${esc(c.nombre)} <b>${fpc(t30 ? t30.p : null)}</b> · 7 d ${fpc(t7 ? t7.p : null)}</span>`;
+  }).join("");
+  const filaCupo = (c) => {
+    const hoy = c.v.hoy.env, n = c.empezado ? nivelPr(100 * hoy / c.cupo, 100) : "";
+    const w = Math.min(100, 100 * hoy / c.cupo);
+    return `<div class="pr-b"><span class="pr-bl">${esc(c.nombre.replace("WhatsApp ", "").replace("Instagram ", "IG ").replace("Correo ", "Correo "))}</span><div class="pr-bm"><i class="${n}" style="width:${w.toFixed(1)}%"></i></div><span class="pr-bc ${n}">${c.empezado ? hoy + " / " + c.cupo : "sin empezar"}</span></div>`;
+  };
+  const marcaCupos = (m) => `<h4>${m}</h4>` + cs.filter((c) => c.marca === m).map(filaCupo).join("");
+  const objetivos = `
+  <div class="vidrio caja">
+    <div class="pr-cab"><h2>🎯 Objetivos <small>verde: se cumple · ámbar: más de la mitad · rojo: menos</small></h2></div>
+    <div class="pr-sub">Actualizado ${esc(fecha(CANALES.actualizado))} · semana del ${esc(fecha(CANALES.semana_ini))} (lunes a domingo) · mes de ${esc(new Date(CANALES.mes_ini).toLocaleDateString("es-ES", {month: "long"}))}.</div>
+    <div class="pr-obj">
+      <div class="pr-o"><h3>Meta de Darío: ${metaR} % de respuestas</h3><div class="q">Respuestas reales sobre los contactos nuevos de WhatsApp (todos los números).</div>
+        ${barraObj("Últimos 7 días", g7, metaR, fpc(g7))}${barraObj("Últimos 30 días", g30, metaR, fpc(g30))}
+        <div class="pr-chips">${chips}</div></div>
+      <div class="pr-o"><h3>Objetivo del curso</h3><div class="q">Agentes IA 2.0 · WhatsApp 101: más de 4 reuniones a la semana y 2-3 cierres al mes.</div>
+        ${barraObj("Reuniones · semana", reunS, M.reuniones_semana || 5, reunS + " / " + (M.reuniones_semana || 5))}
+        ${barraObj("Cierres · mes", cieM, M.cierres_mes || 2, cieM + " / " + (M.cierres_mes || 2) + "-" + (M.cierres_mes_max || 3))}
+        <div class="pr-nota-o">Reuniones este mes: ${reunM} · cierres esta semana: ${cieS}. Las llamadas agendadas y los cierres vienen del panel (CRM), con la fecha de la reunión o del último cambio del lead.</div></div>
+      <div class="pr-o"><h3>Método LinkedIn de Darío</h3><div class="q">De cada 10 que aceptan, 3 contestan; de cada 3 que contestan, 1 llamada. Aceptación de invitaciones de al menos el 35 %.</div>
+        ${barraObj("Aceptan 30 d", acP, M.li_acepta_pct || 35, fpc(acP))}
+        ${barraObj("Contestan 30 d", coP, M.li_contesta_de_acepta_pct || 30, fpc(coP))}
+        ${barraObj("Llamada total", llP, M.li_llamada_de_contesta_pct || 33.3, fpc(llP))}
+        <div class="pr-nota-o">Aceptan = de las invitaciones, % que aceptan. Contestan = de los que aceptan. Llamada = de los que contestan; en 30 días hay muy pocas, por eso se mira el total.</div></div>
+      <div class="pr-o"><h3>Cupos de hoy</h3><div class="q">Contactos nuevos de hoy sobre el cupo diario (seguimientos aparte).</div>
+        <div class="pr-cupos"><div>${marcaCupos("Hey Nora")}</div><div>${marcaCupos("Widy")}</div></div></div>
+    </div>
+  </div>`;
+
+  const tarjeta = (c) => {
+    const v = c.v, t7 = tasaCanal(c, "d7"), t30 = tasaCanal(c, "d30"), tT = tasaCanal(c, "total");
+    const ini = !c.empezado;
+    const max = Math.max(c.cupo, ...Object.values(c.dias).map((d) => d.env));
+    const dias = Object.entries(c.dias), ult = dias.length - 1;
+    const spark = dias.map(([d, x], i) => `<i class="${i === ult ? "hoy" : ""}" style="height:${Math.max(7, 100 * x.env / max).toFixed(0)}%" title="${esc(fecha(d))}: ${x.env}"></i>`).join("");
+    const tasa = (nom, t, extra) => { const n = t ? nivelPr(t.p, metaR) : ""; return `<div class="pr-t"><div class="n">${nom}</div><div class="v pr-v ${n}">${t ? fpc(t.p) : "–"}</div><div class="s">${t ? t.a + " de " + t.b + (extra || "") : (c.resp_dato ? "sin contactos" : "sin registro")}</div></div>`; };
+    const cifra = (nom, val, sub) => `<div class="pr-t"><div class="n">${nom}</div><div class="v">${val === null || val === undefined ? "–" : num(val)}</div><div class="s">${sub}</div></div>`;
+    const baseTxt = c.base === "acepta" ? " aceptan" : "";
+    const cuerpo = ini ? `<div class="pr-vacio">Sin empezar: todavía no ha enviado nada.${c.nota ? " " + esc(c.nota) : ""}</div>` :
+      `<div class="pr-hoy"><span class="g">${v.hoy.env}</span><span class="p">de ${c.cupo} hoy · semana ${v.semana.env}</span></div>
+       <div class="pr-bm"><i class="${nivelPr(100 * v.hoy.env / c.cupo, 100)}" style="width:${Math.min(100, 100 * v.hoy.env / c.cupo).toFixed(1)}%"></i></div>
+       <div class="pr-spark" aria-label="Contactos nuevos de los últimos 14 días">${spark}</div>
+       <div class="pr-st">${tasa("Resp. 7 d", t7, baseTxt)}${tasa("Resp. 30 d", t30, baseTxt)}${tasa("Total", tT, baseTxt)}
+       ${cifra("Con interés", v.d30.int, c.resp_dato && v.d30.int !== null ? "30 d · total " + num(v.total.int) : "sin dato")}${cifra("Llamadas", v.d30.llam, "30 d · total " + num(v.total.llam))}${cifra("Cierres", v.d30.cie, "30 d · total " + num(v.total.cie))}</div>
+       ${c.nota ? `<div class="pr-meta">${esc(c.nota)}</div>` : ""}`;
+    return `<article class="vidrio pr-c ${ini ? "vacia" : ""}"><div class="pr-ch"><h3>${esc(c.nombre)}</h3><span class="pr-est ${ini ? "" : "on"}">${ini ? "sin empezar" : "en marcha"}</span></div>${cuerpo}</article>`;
+  };
+  const porMarca = (m) => `<div class="pr-marca">${m} <small>${cs.filter((c) => c.marca === m && c.empezado).length} de ${cs.filter((c) => c.marca === m).length} canales en marcha</small></div><div class="pr-tarjetas">${cs.filter((c) => c.marca === m).map(tarjeta).join("")}</div>`;
+
+  const F = li[LI_PER] || lt, fp = (a, b) => fpc(razon(a, b));
+  const pasos = [["Invitados", F.invitados, F.invitados, "100 %", ""],
+    ["Aceptan", F.aceptan, F.invitados, fp(F.aceptan, F.invitados), nivelPr(razon(F.aceptan, F.invitados), M.li_acepta_pct || 35)],
+    ["Contestan", F.contestan, F.invitados, fp(F.contestan, F.aceptan) + " de aceptan", nivelPr(razon(F.contestan, F.aceptan), M.li_contesta_de_acepta_pct || 30)],
+    ["Llamada", F.llamada, F.invitados, fp(F.llamada, F.contestan) + " de contestan", nivelPr(razon(F.llamada, F.contestan), M.li_llamada_de_contesta_pct || 33.3)]];
+  const embudo = `<div class="vidrio caja pr-emb" style="margin-top:22px"><div class="m-cab"><h2>LinkedIn · embudo <small>invitados → aceptan → contestan → llamada</small></h2><div class="m-per">` +
+    [["d30", "30 días"], ["total", "Total"]].map(([k, e]) => `<button data-p="${k}" class="${LI_PER === k ? "activo" : ""}">${e}</button>`).join("") + `</div></div>` +
+    pasos.map(([n, v, tot, txt, nv], i) => `<div class="emb"><span>${n}</span><div class="bm"><i style="width:${tot ? Math.max(v ? 2 : 0, Math.round(100 * (v || 0) / tot)) : 0}%"></i></div><span class="c ${nv}">${num(v)} · ${txt}</span></div>`).join("") +
+    `<div class="pr-nota-o">Objetivos: aceptan al menos el ${M.li_acepta_pct || 35} %, de cada 10 que aceptan contestan 3 (${M.li_contesta_de_acepta_pct || 30} %) y de cada 3 que contestan, 1 llamada. En «30 días» cuentan las invitaciones enviadas en esos días y lo que han hecho desde entonces; las llamadas, las agendadas en esos días.` +
+    (li.sin_fecha ? ` ${li.sin_fecha} invitaciones sin fecha solo entran en el total.` : "") + `</div></div>`;
+
+  cont.innerHTML = objetivos + `<h2 style="margin-top:26px">Por canal</h2>` + porMarca("Hey Nora") + porMarca("Widy") + embudo +
+    `<p class="pr-pie"><b>Cómo se cuenta.</b> ${esc(CANALES.nota || "")}</p>`;
+  cont.querySelectorAll(".m-per button").forEach((b) => b.onclick = () => { LI_PER = b.dataset.p; prospeccion(); });
+}
+
 // ---- Menú: cada sección es una vista (#inicio, #hoja, #clientes, #llamadas, #funciona)
-const TITULOS = {inicio: "Inicio", calientes: "Leads calientes", hoja: "Hoja de seguimiento", clientes: "Clientes", llamadas: "Llamadas", looms: "Looms", funciona: "Qué funciona"};
+const TITULOS = {inicio: "Inicio", calientes: "Leads calientes", hoja: "Hoja de seguimiento", clientes: "Clientes", llamadas: "Llamadas", looms: "Looms", prospeccion: "Prospección", funciona: "Qué funciona"};
 function ir() {
   const v = (location.hash || "#inicio").slice(1);
   const vista = TITULOS[v] ? v : "inicio";
